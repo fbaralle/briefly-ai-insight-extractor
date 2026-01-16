@@ -1,0 +1,121 @@
+{
+  "id": "6b1a5ca8-da1d-41a3-8588-d07b7b6e0a4b",
+  "timestamp": 1768497058241,
+  "inputText": "The Full Session – Carl Cox Interview\nLocation: Burning Man (Backstage)\nDate: August 2024\nTopic: The Architecture of Sound & The Industry’s Future\n\nInterviewer: We are here with the legend, Carl Cox. Carl, you’ve recently shifted from your\n\"pure techno\" sets to what you call \"Hybrid Live.\"\nFor a document extraction tool or an analyst, how would you define this technical shift?\n\nCarl Cox: It’s an evolution, man. I spent years with three Technics SL-1210MK2 turntables,\nbut now I want more control. My current hybrid setup is a beast. I’m running Pioneer CDJ-3000s\nfor the core tracks, but the magic happens in the middle. I’ve integrated the Pioneer DJM-V10-LF,\nwhich gives me those long faders for precise blending.\nThe real \"brain\" is a combination of Ableton Live synced via Link and the Roland TR-8S drum machine.\nI’m not just playing a track; I’m adding a 909 kick or a 303 acid line on top of a record that’s\nalready playing. It’s live remixing. If the crowd isn’t feeling the energy,\nI don’t just change the song—I change the drum pattern.\n\nInterviewer: You’ve mentioned that \"the industry is at a crossroads.\" What are the specific pain points you see for new artists?\n\nCarl Cox: The biggest issue is the \"social media trap.\" I see kids spending more time on TikTok than in Ableton.\nThey want the fame, but they don't want the 10,000 hours in the basement.\nMy advice is simple: Master your craft before you master your marketing. You can have a million followers,\nbut if you can’t hold a floor for four hours at Space Ibiza (RIP), you won't last.\nAlso, we need to talk about mental health. This life is 24/7. Airports, hotels, dark clubs.\nI’ve stayed in the game because I don't do drugs, I don't drink to excess, and I fuel myself with the energy\nof the people. You have to love the music more than the lifestyle.\n\nInterviewer: Let’s talk about your legacy. You’re often called the \"King of Ibiza.\"\nHow has the island changed, and what is your role there now?\n\nCarl Cox: Ibiza used to be a secret. Now it’s a global brand. But the spirit is still there if you look for it at\nDC-10 or during the smaller villa parties. My residency at Space was a chapter that closed,\nbut my new home at Privilege and my own Awesome Soundwave label are about the future. We only sign live artists.\nNo DJs—just people playing machines live. That’s my contribution to the next 20 years of house music.\n\nInterviewer: Any final thoughts for the fans?\n\nCarl Cox: Stay curious. Don't let an algorithm tell you what to listen to.\nGo to a record store, dig into the crates, find that one obscure white label that makes\nyour soul vibrate. That’s where the magic is. Oh yes, oh yes!\n",
+  "docType": "auto-detect",
+  "outputMode": "flexible",
+  "report": {
+    "executiveSummary": [
+      "Carl Cox has transitioned from pure techno DJing to a 'Hybrid Live' performance style integrating hardware and software for live remixing.",
+      "He identifies major challenges for new artists including over-focus on social media presence at the expense of mastering their craft, and stresses the importance of mental health in the DJ lifestyle.",
+      "Ibiza has evolved from a secret scene into a global brand; Carl Cox continues his influence there through residencies and his Awesome Soundwave label focusing on live performers rather than traditional DJs.",
+      "Carl advises fans and artists to cultivate curiosity and avoid algorithmic music consumption, encouraging exploration of physical record stores for unique music."
+    ],
+    "keyThemes": [
+      {
+        "title": "Technical Evolution in DJing",
+        "summary": "Carl Cox describes his shift from traditional turntable DJing to a 'Hybrid Live' setup combining Pioneer CDJs, a mixer, Ableton Live software, and drum machines, enabling real-time remixing and dynamic crowd interaction.",
+        "evidence": [
+          "'My current hybrid setup is a beast. I’m running Pioneer CDJ-3000s for the core tracks... integrated the Pioneer DJM-V10-LF... Ableton Live synced via Link and the Roland TR-8S drum machine.'",
+          "'I’m not just playing a track; I’m adding a 909 kick or a 303 acid line on top of a record that’s already playing.'"
+        ]
+      },
+      {
+        "title": "Challenges for New Artists",
+        "summary": "Carl highlights the 'social media trap' causing new artists to prioritize follower counts over skill development, and emphasizes the necessity of mastering craft and mental health to sustain a career.",
+        "evidence": [
+          "'The biggest issue is the \"social media trap.\" I see kids spending more time on TikTok than in Ableton.'",
+          "'My advice is simple: Master your craft before you master your marketing.'",
+          "'We need to talk about mental health... I don’t do drugs, I don't drink to excess, and I fuel myself with the energy of the people.'"
+        ]
+      },
+      {
+        "title": "Ibiza's Transformation and Carl Cox's Legacy",
+        "summary": "Ibiza has transformed from a hidden gem to a global brand; Carl's work continues through residencies at clubs like Privilege and his label Awesome Soundwave, which promotes live machine performers rather than traditional DJs.",
+        "evidence": [
+          "'Ibiza used to be a secret. Now it’s a global brand.'",
+          "'My residency at Space was a chapter that closed, but my new home at Privilege and my own Awesome Soundwave label are about the future.'",
+          "'We only sign live artists. No DJs—just people playing machines live.'"
+        ]
+      },
+      {
+        "title": "Advice to Fans and the Industry",
+        "summary": "Carl encourages music lovers to avoid algorithm-driven recommendations and instead explore physical record stores, fostering personal discovery and deeper connection to music.",
+        "evidence": [
+          "'Stay curious. Don't let an algorithm tell you what to listen to.'",
+          "'Go to a record store, dig into the crates, find that one obscure white label that makes your soul vibrate.'"
+        ]
+      }
+    ],
+    "actionItems": [
+      {
+        "task": "Document and promote the technical details of the 'Hybrid Live' DJ setup for educational content.",
+        "owner": "TBD",
+        "priority": "high",
+        "due": "TBD"
+      },
+      {
+        "task": "Develop mentorship or educational programs emphasizing skill mastery over social media metrics for new artists.",
+        "owner": "TBD",
+        "priority": "high",
+        "due": "TBD"
+      },
+      {
+        "task": "Create mental health awareness initiatives tailored for touring DJs and electronic artists.",
+        "owner": "TBD",
+        "priority": "medium",
+        "due": "TBD"
+      },
+      {
+        "task": "Support and market Awesome Soundwave label’s live artist focus to showcase new live electronic performers.",
+        "owner": "TBD",
+        "priority": "medium",
+        "due": "TBD"
+      }
+    ],
+    "risks": [
+      {
+        "description": "New artists may fail to sustain long-term careers due to over-prioritizing social media fame over craft mastery.",
+        "confidence": "high"
+      },
+      {
+        "description": "Mental health challenges and lifestyle pressures could lead to burnout or early exits from the industry.",
+        "confidence": "high"
+      },
+      {
+        "description": "Increasing commercialization and brand expansion of Ibiza might dilute underground music culture.",
+        "confidence": "medium"
+      }
+    ],
+    "openQuestions": [
+      "How can educational programs effectively balance social media skills with deep music production and performance training?",
+      "What specific support systems exist or could be developed to improve mental health among touring electronic artists?",
+      "How will the focus on live machine performers over traditional DJs affect the electronic music industry’s evolution?",
+      "What opportunities exist to leverage Carl Cox’s 'Hybrid Live' approach for wider adoption among DJs?"
+    ],
+    "customSections": [
+      {
+        "title": "Technical Setup Details",
+        "content": [
+          "- Pioneer CDJ-3000s for core track playback.",
+          "- Pioneer DJM-V10-LF mixer with long faders for blending.",
+          "- Ableton Live software synced via Link as main 'brain' for live remixing.",
+          "- Roland TR-8S drum machine for adding live percussion and acid lines."
+        ]
+      },
+      {
+        "title": "Key Quotes",
+        "content": [
+          "- If the crowd isn’t feeling the energy, I don’t just change the song—I change the drum pattern.",
+          "You can have a million followers, but if you can’t hold a floor for four hours at Space Ibiza, you won't last.",
+          "Ibiza used to be a secret. Now it’s a global brand.",
+          "We only sign live artists. No DJs—just people playing machines live."
+        ]
+      }
+    ],
+    "modelNotes": {
+      "warnings": ["Owners and due dates for action items are not provided in the source and are marked as TBD."],
+      "confidence": "High confidence - the report is directly grounded on the detailed verbatim quotes and themes stated by Carl Cox in the interview."
+    }
+  }
+}

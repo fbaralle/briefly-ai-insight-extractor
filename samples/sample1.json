@@ -1,0 +1,96 @@
+{
+  "id": "c99f9f8d-cd48-4b05-a0b0-51c53ce640ab",
+  "timestamp": 1768421866109,
+  "inputText": "Meeting Notes - Q1 Planning Session\nDate: January 15, 2026\nAttendees: Sarah (PM), John (Eng), Maria (Design)\n\nDiscussion:\n- Team reviewed current product roadmap\n- Several concerns raised about upcoming deadline for feature X\n- John mentioned potential technical debt in authentication system\n- Maria suggested redesigning the onboarding flow based on user feedback\n- Team agreed to conduct user interviews next week\n\nAction Items:\n- Sarah to coordinate user research sessions\n- John to audit authentication code by end of month\n- Maria to prepare design mockups for review\n\nRisks:\n- Timeline may be too aggressive for current team size\n- Technical debt could impact feature delivery",
+  "docType": "auto-detect",
+  "outputMode": "flexible",
+  "report": {
+    "executiveSummary": [
+      "Team conducted Q1 planning session with key stakeholders from product, engineering, and design.",
+      "Multiple concerns raised regarding tight deadlines and technical debt in the authentication system.",
+      "User research initiative planned to inform onboarding redesign based on recent feedback.",
+      "Action items assigned with clear ownership and timelines for critical deliverables."
+    ],
+    "keyThemes": [
+      {
+        "title": "Product Roadmap & Timeline Concerns",
+        "summary": "The team reviewed the current product roadmap but expressed concerns about the feasibility of upcoming deadlines given current resources.",
+        "evidence": [
+          "Several concerns raised about upcoming deadline for feature X",
+          "Timeline may be too aggressive for current team size"
+        ]
+      },
+      {
+        "title": "Technical Debt & System Quality",
+        "summary": "Engineering identified significant technical debt in the authentication system that needs to be addressed to prevent future issues.",
+        "evidence": [
+          "John mentioned potential technical debt in authentication system",
+          "Technical debt could impact feature delivery"
+        ]
+      },
+      {
+        "title": "User Experience Improvements",
+        "summary": "Design team proposed improvements to the onboarding flow based on user feedback, with plans for user interviews.",
+        "evidence": [
+          "Maria suggested redesigning the onboarding flow based on user feedback",
+          "Team agreed to conduct user interviews next week"
+        ]
+      }
+    ],
+    "actionItems": [
+      {
+        "task": "Coordinate and schedule user research sessions",
+        "owner": "Sarah",
+        "priority": "high",
+        "due": "Next week"
+      },
+      {
+        "task": "Audit authentication code and document findings",
+        "owner": "John",
+        "priority": "high",
+        "due": "End of month"
+      },
+      {
+        "task": "Prepare design mockups for onboarding flow review",
+        "owner": "Maria",
+        "priority": "medium",
+        "due": "TBD"
+      }
+    ],
+    "risks": [
+      {
+        "description": "Aggressive timeline may not be achievable with current team size, potentially leading to missed deadlines or burnout.",
+        "confidence": "high"
+      },
+      {
+        "description": "Technical debt in authentication system could block feature delivery if not addressed proactively.",
+        "confidence": "medium"
+      },
+      {
+        "description": "User research may reveal significant issues with current onboarding approach, requiring scope changes.",
+        "confidence": "medium"
+      }
+    ],
+    "openQuestions": [
+      "What is the exact scope of feature X that needs to be delivered by the deadline?",
+      "Can additional resources be allocated to the team to meet the aggressive timeline?",
+      "What is the severity of the technical debt in the authentication system?",
+      "Have we validated the onboarding redesign assumptions with actual user data?"
+    ],
+    "customSections": [
+      {
+        "title": "Team Dynamics",
+        "content": [
+          "The meeting demonstrated strong cross-functional collaboration with open discussion of concerns and proactive problem-solving. All team members contributed and appeared engaged."
+        ]
+      }
+    ],
+    "modelNotes": {
+      "warnings": [
+        "Document appears to be meeting notes; some context may be missing.",
+        "Timeline information is vague in some action items (e.g., \"TBD\")."
+      ],
+      "confidence": "High confidence (85%) - Document structure is clear with explicit action items and concerns. Some ambiguity in technical details."
+    }
+  }
+}
