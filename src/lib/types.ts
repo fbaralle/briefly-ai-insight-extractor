@@ -32,6 +32,7 @@ export interface CustomSection {
 export interface ModelNotes {
   warnings: string[]
   confidence: string
+  coverageRatio: number
 }
 
 export interface InsightReport {

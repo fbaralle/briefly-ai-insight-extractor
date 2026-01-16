@@ -33,6 +33,11 @@ export function ModelNotes({ notes }: ModelNotesProps) {
                   </div>
                 )}
                 <div>
+                  <p className="text-xs font-medium text-muted-foreground mb-1">
+                    Coverage Ratio: {Number(notes.coverageRatio) * 100}%
+                  </p>
+                </div>
+                <div>
                   <p className="text-xs font-medium text-muted-foreground mb-1">Confidence:</p>
                   <p className="text-xs text-muted-foreground">{notes.confidence}</p>
                 </div>
