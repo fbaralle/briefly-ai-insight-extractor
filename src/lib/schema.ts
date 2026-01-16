@@ -15,11 +15,13 @@ export const ActionItemSchema = z.object({
   priority: PrioritySchema,
   due: z.string().default("TBD"),
   confidence: ConfidenceSchema,
+  evidence: z.array(z.string().min(1)).default([]).optional(),
 })
 
 export const RiskSchema = z.object({
   description: z.string().min(1),
   confidence: ConfidenceSchema,
+  evidence: z.array(z.string().min(1)).default([]).optional(),
 })
 
 export const CustomSectionSchema = z.object({
@@ -30,6 +32,7 @@ export const CustomSectionSchema = z.object({
 export const ModelNotesSchema = z.object({
   warnings: z.array(z.string()).default([]),
   confidence: z.string().min(1),
+  coverageRatio: z.number().default(0.5),
 })
 
 export const InsightReportSchema = z.object({
@@ -40,6 +43,12 @@ export const InsightReportSchema = z.object({
   openQuestions: z.array(z.string().min(1)).default([]),
   customSections: z.array(CustomSectionSchema).default([]),
   modelNotes: ModelNotesSchema,
+})
+
+export const AnalyzeRequestSchema = z.object({
+  text: z.string().min(1, "text is required"),
+  docType: z.enum(["auto-detect", "meeting", "interview", "customer_feedback", "other"]).default("auto-detect"),
+  outputMode: z.enum(["flexible", "strict"]).default("flexible"),
 })
 
 export type InsightReport = z.infer<typeof InsightReportSchema>

@@ -9,6 +9,7 @@ export interface ActionItem {
   priority: Priority
   due: string
   confidence: "high" | "medium" | "low"
+  evidence: string[]
 }
 
 export interface Theme {
@@ -20,6 +21,7 @@ export interface Theme {
 export interface Risk {
   description: string
   confidence: "high" | "medium" | "low"
+  evidence: string[]
 }
 
 export interface CustomSection {

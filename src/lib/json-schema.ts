@@ -22,13 +22,14 @@ export const insightReportJsonSchema = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["task", "owner", "priority", "due", "confidence"],
+        required: ["task", "owner", "priority", "due", "confidence", "evidence"],
         properties: {
           task: { type: "string" },
           owner: { type: "string" },
           priority: { type: "string", enum: ["high", "medium", "low"] },
           due: { type: "string" },
           confidence: { type: "string", enum: ["high", "medium", "low"] },
+          evidence: { type: "array", items: { type: "string" } },
         },
       },
     },
@@ -37,10 +38,11 @@ export const insightReportJsonSchema = {
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["description", "confidence"],
+        required: ["description", "confidence", "evidence"],
         properties: {
           description: { type: "string" },
           confidence: { type: "string", enum: ["high", "medium", "low"] },
+          evidence: { type: "array", items: { type: "string" } },
         },
       },
     },
@@ -60,8 +62,9 @@ export const insightReportJsonSchema = {
     modelNotes: {
       type: "object",
       additionalProperties: false,
-      required: ["warnings", "confidence"],
+      required: ["warnings", "confidence", "coverageRatio"],
       properties: {
+        coverageRatio: { type: "number", minimum: 0, maximum: 1 },
         warnings: { type: "array", items: { type: "string" } },
         confidence: { type: "string" },
       },

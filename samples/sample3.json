@@ -1,173 +1,185 @@
 {
-  "id": "8e495ee6-5e61-4bb3-bcdb-147040628a3b",
-  "timestamp": 1768537735690,
+  "id": "3b170a29-b715-47c3-9aef-285444a0b6ef",
+  "timestamp": 1768578113730,
   "inputText": "Internal Meeting Minutes: Project \"Eagle Eye\" (Live Tracking Phase)\nDate: October 24, 2023\nParticipants:\nSarah (Founder): Focused on UX, brand loyalty, and market competition.\nMark (Product Owner): Focused on roadmap, user stories, and conversion metrics.\nDavid (CTO): Focused on scalability, API costs, and battery consumption.\nSarah (Founder): Alright, let's dive in. Our churn rate after the \"order placed\" screen is spiking. Users are closing the app and moving to WhatsApp or calling the restaurants because they feel \"blind\" once they pay. We need the Live Map. Uber Eats and DoorDash have had this for years. If we don’t launch this by Q1, we are losing the premium segment.\nMark (Product Owner): I’ve mapped the user journey. Currently, we only show \"Order Prepared\" and \"Out for Delivery.\" The \"Eagle Eye\" feature—our live tracking—needs to be front and center. I’m proposing a full-screen interactive map using the Google Maps Platform SDK. Users should see the courier’s icon moving in real-time. This isn’t just about \"coolness\"; it’s about reducing support tickets by an estimated 30%.\nDavid (CTO): Hold on, Mark. A \"real-time\" moving icon sounds great in a keynote, but the backend implications are massive. If we ping the courier’s GPS every 2 seconds to update the map for 50,000 concurrent users, our Google Maps API bill will moon. We’re talking about a 400% increase in operational costs per order. Not to mention the battery drain on the courier’s app. If their phone dies mid-delivery, the \"Live Map\" becomes a \"Dead Map.\"\nSarah (Founder): We can’t compromise on the experience, David. Can we find a middle ground? Does it really need to be every 2 seconds?\nDavid (CTO): We could use \"Snapping to Roads\" and predictive interpolation. Instead of a raw GPS feed, we send a coordinate every 15 seconds and use an algorithm to animate the icon smoothly along the polyline of the route. It looks live to the user, but it saves us 80% on data pings. We’d also need to integrate PubNub or Pusher for the WebSocket layers to handle the real-time push without refreshing the UI.\nMark (Product Owner): That sounds like a solid compromise for MVP. But Sarah, there’s another issue: Privacy. Some of our couriers are contractors who don't want users seeing their exact location when they take a shortcut through an alley or stop for a personal break.\nSarah (Founder): We tell them it’s for safety and transparency. But, to protect them, let’s blur the \"exact\" pin when they are within 100 meters of the delivery point. Once they arrive, the app switches from the map to a \"He is here!\" notification.\nMark (Product Owner): Okay, so the scope for Sprint 12 is:\nIntegration of Google Maps SDK.\nWebSocket implementation for low-latency updates.\nPredictive movement algorithm to save API costs.\nPrivacy \"geofence\" for the final 100 meters.\nDavid (CTO): I need two more weeks for the stress testing. If we launch this and the map lag is 30 seconds behind reality, users will get even angrier. I also want to use AWS Lambda to handle the coordinate processing so we don't clog our main production servers.\nSarah (Founder): You have the time, but I want a prototype on my phone by Friday. We have the board meeting on Monday and I need to show them we are finally catching up to the big players. Mark, make sure the UI doesn't look cluttered. I want the map to feel \"premium\"—minimalist markers, dark mode support, and maybe a small ETA bubble that floats over the icon.\nMark (Product Owner): Understood. I’ll update the Jira tickets today. David, let’s sync on the API budget by EOD. We might need to look into Mapbox as a cheaper alternative for the tile rendering if Google gets too expensive.\nDavid (CTO): Already on it. Mapbox might be better for the custom styling Sarah wants anyway. Let's do a quick spike (R&D) on both this afternoon.\nSarah (Founder): Great. Let’s build something people can’t stop watching. Meeting adjourned.",
   "docType": "auto-detect",
   "outputMode": "flexible",
   "report": {
     "executiveSummary": [
-      "The team is focused on launching the 'Eagle Eye' live tracking feature by Q1 to reduce churn and compete with major players like Uber Eats and DoorDash.",
-      "A live interactive map with real-time courier location is proposed, aiming to reduce support tickets by 30%.",
-      "There are technical concerns about backend scalability, API costs, and courier phone battery consumption due to frequent GPS updates.",
-      "A middle ground solution involves sending location data every 15 seconds with predictive interpolation and WebSocket for low-latency UI updates, reducing costs and preserving battery life.",
-      "Privacy concerns about exact courier location are addressed by blurring location within 100 meters of delivery and switching to a notification at arrival.",
-      "Sprint 12 scope includes Google Maps SDK integration, WebSocket implementation, predictive movement algorithm, and a privacy geofence.",
-      "Stress testing and prototype deadlines are set to ensure performance and presentation for the upcoming board meeting.",
-      "Exploration of cheaper map rendering options like Mapbox is underway as a backup to Google Maps SDK."
+      "The team is addressing a high churn rate after the 'order placed' screen due to lack of live delivery tracking.",
+      "A live map feature called 'Eagle Eye' is prioritized to improve user experience and reduce support tickets.",
+      "Technical constraints raised around real-time GPS updates causing high API costs and battery drain.",
+      "A compromise involving predictive animation and reduced data ping frequency is agreed upon for MVP.",
+      "Privacy concerns about courier location sharing lead to a geofence blur feature near delivery points.",
+      "Sprint 12 scope includes integration of Google Maps SDK, WebSockets, predictive movement algorithm, and privacy features.",
+      "Stress testing and prototype delivery are planned with the board meeting deadline in mind."
     ],
     "keyThemes": [
       {
-        "title": "Need for Live Tracking to Reduce User Churn and Improve Experience",
-        "summary": "Users drop off after placing an order because they lack real-time visibility of their delivery, causing them to switch to competitors. A live map feature is critical to retain premium customers and match competitors like Uber Eats.",
+        "title": "User Experience and Churn",
+        "summary": "Users leave the app after ordering due to lack of live tracking, leading to increased churn and risk of losing premium customers.",
         "evidence": [
-          "'Our churn rate after the \"order placed\" screen is spiking.'",
-          "'Users are closing the app and moving to WhatsApp or calling the restaurants because they feel \"blind\" once they pay.'",
-          "'Uber Eats and DoorDash have had this for years.'",
-          "'If we don’t launch this by Q1, we are losing the premium segment.'"
+          "Our churn rate after the 'order placed' screen is spiking.",
+          "Users are closing the app and moving to WhatsApp or calling the restaurants because they feel 'blind' once they pay.",
+          "If we don’t launch this by Q1, we are losing the premium segment."
         ]
       },
       {
-        "title": "Technical Challenges and Backend Scalability Concerns",
-        "summary": "Real-time location updates every 2 seconds for thousands of users would drastically increase API costs and drain courier phone batteries. Innovative solutions are required to balance real-time feel with operational efficiency.",
+        "title": "Technical Challenges with Real-Time GPS Tracking",
+        "summary": "Real-time GPS updates every 2 seconds for many users would massively increase API costs and drain courier phone batteries.",
         "evidence": [
-          "'If we ping the courier’s GPS every 2 seconds to update the map for 50,000 concurrent users, our Google Maps API bill will moon.'",
-          "'We’re talking about a 400% increase in operational costs per order.'",
-          "'Battery drain on the courier’s app.'",
-          "'If their phone dies mid-delivery, the \"Live Map\" becomes a \"Dead Map.\""
+          "If we ping the courier’s GPS every 2 seconds to update the map for 50,000 concurrent users, our Google Maps API bill will moon.",
+          "We’re talking about a 400% increase in operational costs per order.",
+          "Battery drain on the courier’s app. If their phone dies mid-delivery, the 'Live Map' becomes a 'Dead Map.'"
         ]
       },
       {
-        "title": "Proposed Technical Solution for Balanced Live Map Implementation",
-        "summary": "Sending location updates every 15 seconds combined with a predictive interpolation algorithm and WebSocket integration provides a near real-time experience while reducing data costs and battery usage by 80%.",
+        "title": "Technical Compromise for MVP",
+        "summary": "Using predictive interpolation and sending location updates every 15 seconds can save costs and battery while maintaining a live feel.",
         "evidence": [
-          "'We send a coordinate every 15 seconds and use an algorithm to animate the icon smoothly.'",
-          "'It looks live to the user, but it saves us 80% on data pings.'",
-          "'We’d also need to integrate PubNub or Pusher for the WebSocket layers to handle the real-time push without refreshing the UI.'"
+          "We could use 'Snapping to Roads' and predictive interpolation.",
+          "Instead of a raw GPS feed, we send a coordinate every 15 seconds and use an algorithm to animate the icon smoothly.",
+          "It saves us 80% on data pings."
         ]
       },
       {
-        "title": "Privacy Concerns and Courier Location Blurring",
-        "summary": "Couriers are concerned about revealing exact locations due to personal breaks or route shortcuts. The team plans to blur the courier’s location when within 100 meters of delivery and replace the map with an arrival notification for privacy.",
+        "title": "Privacy Concerns and Solutions",
+        "summary": "Couriers want location privacy; the team proposes blurring exact locations within 100 meters and switching to notifications on arrival.",
         "evidence": [
-          "'Some of our couriers are contractors who don't want users seeing their exact location when they take a shortcut through an alley or stop for a personal break.'",
-          "'Let’s blur the \"exact\" pin when they are within 100 meters of the delivery point.'",
-          "'Once they arrive, the app switches from the map to a \"He is here!\" notification.'"
+          "Some of our couriers are contractors who don't want users seeing their exact location when they take a shortcut.",
+          "Let’s blur the 'exact' pin when they are within 100 meters of the delivery point.",
+          "Once they arrive, the app switches from the map to a 'He is here!' notification."
         ]
       },
       {
-        "title": "Sprint 12 Development Scope and Deadlines",
-        "summary": "Sprint 12 covers integration of Google Maps SDK, WebSocket implementation, predictive movement algorithm, and privacy geofence. The CTO requests two weeks for stress testing while a prototype is needed by Friday for the board meeting.",
+        "title": "Implementation Plan and Deadlines",
+        "summary": "Sprint 12 will include key integrations and features; prototype due Friday; board meeting on Monday; ongoing cost optimization evaluation.",
         "evidence": [
-          "'Sprint 12 is: Integration of Google Maps SDK, WebSocket implementation for low-latency updates, Predictive movement algorithm to save API costs, Privacy \"geofence\" for the final 100 meters.'",
-          "'I need two more weeks for the stress testing.'",
-          "'I want a prototype on my phone by Friday.'",
-          "'We have the board meeting on Monday and I need to show them we are finally catching up to the big players.'"
-        ]
-      },
-      {
-        "title": "Exploration of Alternative Map Providers to Control Costs",
-        "summary": "Due to concerns about Google Maps API costs, the team is investigating Mapbox as a potentially cheaper and more customizable option for map tile rendering.",
-        "evidence": [
-          "'We might need to look into Mapbox as a cheaper alternative for the tile rendering if Google gets too expensive.'",
-          "'Mapbox might be better for the custom styling Sarah wants anyway. Let's do a quick spike (R&D) on both this afternoon.'"
+          "Scope for Sprint 12 is: Integration of Google Maps SDK, WebSocket implementation, Predictive movement algorithm, Privacy 'geofence'.",
+          "I want a prototype on my phone by Friday.",
+          "Mark, let’s sync on the API budget by EOD.",
+          "We might need to look into Mapbox as a cheaper alternative."
         ]
       }
     ],
     "actionItems": [
       {
-        "task": "Develop a prototype of the live tracking map integrating Google Maps SDK and predictive movement algorithm for Friday.",
+        "task": "Develop prototype of the Eagle Eye live tracking map with Google Maps SDK and predictive movement algorithm.",
         "owner": "TBD",
         "priority": "high",
         "due": "2023-10-27",
-        "confidence": "high"
+        "confidence": "high",
+        "evidence": [
+          "I want a prototype on my phone by Friday.",
+          "Scope for Sprint 12 includes these features."
+        ]
       },
       {
-        "task": "Complete stress testing of live tracking backend systems focusing on latency and scalability within two weeks.",
-        "owner": "TBD",
+        "task": "Conduct backend stress testing to ensure map latency is low and system scalable.",
+        "owner": "David (CTO)",
         "priority": "high",
         "due": "TBD",
-        "confidence": "high"
+        "confidence": "high",
+        "evidence": [
+          "I need two more weeks for the stress testing.",
+          "If the map lag is 30 seconds behind, users will get angrier."
+        ]
       },
       {
-        "task": "Implement privacy feature to blur courier location within 100 meters of delivery and trigger arrival notification.",
-        "owner": "TBD",
-        "priority": "high",
-        "due": "TBD",
-        "confidence": "high"
-      },
-      {
-        "task": "Explore Mapbox as a cost-effective and customizable alternative to Google Maps SDK for map tile rendering; perform R&D spike today.",
-        "owner": "TBD",
+        "task": "Evaluate Google Maps vs Mapbox for cost and styling suitability.",
+        "owner": "David (CTO) and Mark (Product Owner)",
         "priority": "medium",
         "due": "2023-10-24",
-        "confidence": "high"
+        "confidence": "high",
+        "evidence": [
+          "We might need to look into Mapbox as a cheaper alternative.",
+          "Mapbox might be better for the custom styling Sarah wants anyway."
+        ]
       },
       {
-        "task": "Update Jira tickets with UI/UX requirements ensuring minimalistic markers, dark mode, and ETA bubble for the live map UI.",
+        "task": "Implement privacy geofence to blur courier location within 100 meters of delivery point.",
         "owner": "TBD",
         "priority": "high",
-        "due": "2023-10-24",
-        "confidence": "high"
+        "due": "TBD",
+        "confidence": "medium",
+        "evidence": [
+          "Let’s blur the 'exact' pin when they are within 100 meters of the delivery point."
+        ]
       },
       {
-        "task": "Sync between Product Owner and CTO on API budget implications and finalize cost-saving strategies by end of day.",
-        "owner": "TBD",
+        "task": "Update Jira tickets with detailed user stories and UI design requirements including minimalist/dark mode UI.",
+        "owner": "Mark (Product Owner)",
         "priority": "high",
         "due": "2023-10-24",
-        "confidence": "high"
+        "confidence": "high",
+        "evidence": [
+          "Mark, make sure the UI doesn't look cluttered.",
+          "I want the map to feel 'premium'—minimalist markers, dark mode support, and maybe a small ETA bubble."
+        ]
       }
     ],
     "risks": [
       {
-        "description": "High backend costs and battery drain if location updates are too frequent, leading to operational inefficiencies and poor courier experience.",
-        "confidence": "high"
-      },
-      {
-        "description": "Potential delay or performance issues if stress testing reveals latency exceeding acceptable thresholds (e.g., 30 second map lag).",
-        "confidence": "high"
-      },
-      {
-        "description": "Privacy concerns from couriers may cause resistance or reduced cooperation if location tracking is perceived intrusive.",
-        "confidence": "medium"
-      },
-      {
-        "description": "Switching to alternative map providers may introduce integration challenges or delay if not carefully managed.",
-        "confidence": "medium"
-      }
-    ],
-    "openQuestions": [
-      "Who specifically is responsible for owning each action item and final deliverables?",
-      "What is the exact deadline for completing stress testing and privacy feature implementation?",
-      "Will Mapbox be adopted fully or kept as backup depending on cost and performance results?",
-      "Are there any fallback plans if real-time tracking performance is not satisfactory after launch?"
-    ],
-    "customSections": [
-      {
-        "title": "Meeting Participants and Focus Areas",
-        "content": [
-          "Sarah (Founder): UX, brand loyalty, and market competition.",
-          "Mark (Product Owner): Roadmap, user stories, and conversion metrics.",
-          "David (CTO): Scalability, API costs, and battery consumption."
+        "description": "High API costs due to frequent GPS updates could make the feature economically unviable.",
+        "confidence": "high",
+        "evidence": [
+          "Google Maps API bill will moon.",
+          "400% increase in operational costs per order."
         ]
       },
       {
+        "description": "Battery drain on courier devices could interrupt tracking, reducing feature effectiveness.",
+        "confidence": "high",
+        "evidence": [
+          "Battery drain on the courier’s app.",
+          "'Live Map' becomes a 'Dead Map.'"
+        ]
+      },
+      {
+        "description": "If live tracking latency is too high, user frustration and churn might increase.",
+        "confidence": "high",
+        "evidence": [
+          "If we launch this and the map lag is 30 seconds behind reality, users will get even angrier."
+        ]
+      },
+      {
+        "description": "Privacy concerns from couriers could reduce their willingness to activate location sharing.",
+        "confidence": "medium",
+        "evidence": [
+          "Some couriers don't want users seeing their exact location."
+        ]
+      }
+    ],
+    "openQuestions": [
+      "What is the final deadline for the full live tracking feature launch beyond the prototype?",
+      "Who is assigned ownership for implementing the privacy geofence feature?",
+      "What fallback plan is in place if Google Maps or Mapbox pricing makes the product too costly?",
+      "How will user feedback on the MVP live map be collected and incorporated?",
+      "What exact metrics will track the impact on churn and support tickets post-launch?"
+    ],
+    "customSections": [
+      {
         "title": "Decisions Made",
         "content": [
-          "Launch live tracking feature by Q1 to retain premium users.",
-          "Use location update intervals of 15 seconds with predictive interpolation to balance user experience and cost.",
-          "Implement privacy geofence to blur courier location within 100 meters of delivery.",
-          "Prototype due Friday for the board meeting on Monday.",
-          "Explore Mapbox as a potentially cheaper alternative to Google Maps."
+          "Use predictive interpolation with 15-second GPS updates instead of raw 2-second updates.",
+          "Blur courier exact location within 100 meters of delivery for privacy.",
+          "Implement WebSocket for low-latency updates without UI refresh.",
+          "Prototype due by Friday for board review on Monday.",
+          "Evaluate Mapbox as alternative to Google Maps for cost and styling."
+        ]
+      },
+      {
+        "title": "Customer Pain Points",
+        "content": [
+          "Users feel 'blind' after placing order due to no live tracking.",
+          "Users leave app to WhatsApp or call restaurants, increasing churn."
         ]
       }
     ],
     "modelNotes": {
-      "warnings": [
-        "Owners and some due dates for action items are not explicitly stated in the document and were marked as 'TBD'.",
-        "Due dates for some tasks besides prototype and R&D spike are missing and marked 'TBD'.",
-        "Some risks and open questions are inferred from the discussion but detailed clarifications are needed from the team."
-      ],
-      "confidence": "High confidence (90%) - insights are directly grounded in detailed meeting transcript with explicit statements."
+      "warnings": [],
+      "confidence": "High confidence in insights based on detailed and direct quotes from the meeting transcript.",
+      "coverageRatio": 1
     }
   }
 }

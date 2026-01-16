@@ -3,6 +3,8 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import type { Risk } from "@/lib/types"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip"
+import { Info } from "lucide-react"
 
 export const getConfidenceColor = (confidence: string) => {
   switch (confidence) {
@@ -32,11 +34,39 @@ export function Risks({ risks }: RisksProps) {
           {risks?.map((risk, index) => (
             <li key={index} className="flex gap-3 text-sm">
               <span className="text-muted-foreground mt-1">•</span>
+
               <div className="flex-1">
                 <span>{risk.description}</span>
-                <Badge variant="outline" className={`ml-2 ${getConfidenceColor(risk.confidence)}`}>
-                  {risk.confidence} confidence
-                </Badge>
+                <div className="flex items-center gap-2 max-w-min mt-1 ml-auto">
+                  <Badge variant="outline" className={`${getConfidenceColor(risk.confidence)}`}>
+                    {risk.confidence} confidence
+                  </Badge>
+                  <TooltipProvider>
+                    <Tooltip>
+                      <TooltipTrigger asChild>
+                        <span className="flex gap-2 text-xs items-center text-muted-foreground py-1 px-2 bg-accent pointer hover:animate-pulse rounded-sm">
+                          EVIDENCE
+                          <Info className="h-3.5 w-3.5 text-muted-foreground cursor-help" />
+                        </span>
+                      </TooltipTrigger>
+                      <TooltipContent className="max-w-xs">
+                        <div className="text-xs">
+                          <p className="text-xs font-medium text-muted-foreground mb-2">Evidence:</p>
+                          <ul className="space-y-1">
+                            {risk.evidence.map((quote, qIndex) => (
+                              <li
+                                key={qIndex}
+                                className="text-xs text-muted-foreground italic pl-3 border-l-2 border-muted"
+                              >
+                                "{quote}"
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      </TooltipContent>
+                    </Tooltip>
+                  </TooltipProvider>
+                </div>
               </div>
             </li>
           ))}

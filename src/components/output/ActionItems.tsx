@@ -4,6 +4,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import type { ActionItem } from "@/lib/types"
 import { getConfidenceColor } from "./Risks"
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../ui/tooltip"
+import { Info } from "lucide-react"
 
 interface ActionItemsProps {
   items: ActionItem[]
@@ -47,6 +49,31 @@ export function ActionItems({ items }: ActionItemsProps) {
                   {item.priority}
                 </Badge>
                 <span className="text-xs text-muted-foreground whitespace-nowrap">Due: {item.due}</span>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <span className="flex gap-2 text-xs items-center text-muted-foreground py-1 px-2 bg-accent pointer hover:animate-pulse rounded-sm">
+                        EVIDENCE
+                        <Info className="h-3.5 w-3.5 text-muted-foreground cursor-help" />
+                      </span>
+                    </TooltipTrigger>
+                    <TooltipContent className="max-w-xs">
+                      <div className="text-xs">
+                        <p className="text-xs font-medium text-muted-foreground mb-2">Evidence:</p>
+                        <ul className="space-y-1">
+                          {item.evidence.map((quote, qIndex) => (
+                            <li
+                              key={qIndex}
+                              className="text-xs text-muted-foreground italic pl-3 border-l-2 border-muted"
+                            >
+                              "{quote}"
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
               </div>
             </div>
           ))}
