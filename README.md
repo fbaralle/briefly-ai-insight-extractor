@@ -6,9 +6,17 @@ A small Next.js app that turns long-form unstructured text (meetings, interviews
 
 ## README Index
 
-- [Getting started](#🚀-getting-started)
+- [Getting started](#getting-started)
 - [Environment Setup](#environment-setup)
-- [Decisions, Assumptions, and Model Control](#💡-decisions-assumptions-and-model-control)
+- [Decisions, Assumptions, and Model Control](#decisions-assumptions-and-model-control)
+  - [Goals](#goals)
+  - [Key Product Decisions](#key-product-decisions)
+  - [Insight Output Design](#insight-output-design)
+  - [Model Control (How behavior is guided)](#model-control-how-behavior-is-guided)
+  - [LLM Integration Choice](#llm-integration-choice)
+  - [Assumptions](#assumptions)
+  - [Tradeoffs and Limitations](#tradeoffs-and-limitations)
+  - [Potential Next Improvements (if extended)](#potential-next-improvements-if-extended)
 
 ---
 
@@ -23,7 +31,7 @@ A small Next.js app that turns long-form unstructured text (meetings, interviews
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### 1) Install packages
 
@@ -48,7 +56,7 @@ npm run dev
 
 Then open: http://localhost:3000
 
-## [Environment Setup](#environment-setup)
+## Environment Setup
 
 ## 🧪 Demo Mode (Mock LLM)
 
@@ -98,7 +106,7 @@ When calling the analyze endpoint, responses should come from the model (not the
 
 ---
 
-# 💡 Decisions, Assumptions, and Model Control
+# Decisions, Assumptions, and Model Control
 
 This sections explains the reasoning behind the implementation choices for the "Briefly AI Insight Extractor" take-home assignment.
 
